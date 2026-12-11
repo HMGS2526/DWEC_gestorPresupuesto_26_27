@@ -162,6 +162,37 @@ function BorrarEtiquetasHandle(){
     }
 }
 
+function nuevoGastoWebFormulario(event){
+    console.log("hola");
+    let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
+    let formulario = plantillaFormulario.querySelector('form');
+    let controles = document.getElementById('controlesprincipales')
+    controles.append(formulario);
+    event.currentTarget.disabled = true;
+    formulario.addEventListener("submit", function(event){
+        event.preventDefault()
+        let descripcion = event.currentTarget.elements.descripcion.value;
+        let valor = Number(event.currentTarget.elements.valor.value);
+        let fecha = Date.parse(event.currentTarget.elements.fecha.value);
+        let etiquetas = event.currentTarget.elements.etiquetas.value;
+
+        let nuevoGasto = new gPresupuesto.CrearGasto(descripcion, valor, fecha, etiquetas);
+        gPresupuesto.anyadirGasto(nuevoGasto);
+
+        repintar();
+        let btnFormulario = document.getElementById('anyadirgasto-formulario');
+    btnFormulario.addEventListener("click", nuevoGastoWebFormulario);
+    btnFormulario.disabled = false;
+    })
+}
+let btnFormulario = document.getElementById('anyadirgasto-formulario');
+btnFormulario.addEventListener("click", nuevoGastoWebFormulario);
+btnFormulario.disabled = false;
+
+function cancelarHandle(event){
+    
+}
+
 export{
     mostrarDatoEnId,
     mostrarGastoWeb,
