@@ -163,7 +163,6 @@ function BorrarEtiquetasHandle(){
 }
 
 function nuevoGastoWebFormulario(event){
-    console.log("hola");
     let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
     let formulario = plantillaFormulario.querySelector('form');
     let controles = document.getElementById('controlesprincipales')
@@ -190,7 +189,9 @@ btnFormulario.addEventListener("click", nuevoGastoWebFormulario);
 btnFormulario.disabled = false;
 
 function cancelarHandle(event){
-    
+    this.handleEvent = function(){
+        
+    }
 }
 
 export{
