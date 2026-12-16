@@ -232,6 +232,10 @@ function EditarHandleFormulario(){
             repintar();
         });
 
+        let cancelar = new CancelarHandle();
+        cancelar.formulario = formulario;
+        cancelar.boton = botonEditar;
+        formulario.querySelector("button.cancelar").addEventListener("click", cancelar);
         botonEditar.disabled = true;
         botonEditar.parentNode.append(formulario);
     }
