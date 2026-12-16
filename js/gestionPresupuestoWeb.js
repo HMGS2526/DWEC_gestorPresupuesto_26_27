@@ -168,6 +168,10 @@ function nuevoGastoWebFormulario(event){
     let controles = document.getElementById('controlesprincipales')
     controles.append(formulario);
     event.currentTarget.disabled = true;
+    let cancelar = new CancelarHandle();
+    cancelar.formulario = formulario;
+    cancelar.boton = event.currentTarget;
+    formulario.querySelector("button.cancelar").addEventListener("click", cancelar);
     formulario.addEventListener("submit", function(event){
         event.preventDefault()
         let descripcion = event.currentTarget.elements.descripcion.value;
@@ -180,17 +184,18 @@ function nuevoGastoWebFormulario(event){
 
         repintar();
         let btnFormulario = document.getElementById('anyadirgasto-formulario');
-    btnFormulario.addEventListener("click", nuevoGastoWebFormulario);
-    btnFormulario.disabled = false;
+        btnFormulario.addEventListener("click", nuevoGastoWebFormulario);
+        btnFormulario.disabled = false;
     })
 }
 let btnFormulario = document.getElementById('anyadirgasto-formulario');
 btnFormulario.addEventListener("click", nuevoGastoWebFormulario);
 btnFormulario.disabled = false;
 
-function cancelarHandle(event){
+function CancelarHandle(){
     this.handleEvent = function(){
-        
+        this.formulario.remove();
+        this.boton.disabled = false;
     }
 }
 
