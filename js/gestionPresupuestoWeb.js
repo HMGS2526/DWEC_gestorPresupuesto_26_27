@@ -64,6 +64,16 @@ function mostrarGastoWeb(idElemento, gasto){
     eliminar.gasto = gasto;
 
     btnBorrar.addEventListener("click", eliminar)
+
+    const btnEditarFormulario = document.createElement('button');
+    btnEditarFormulario.className = 'gasto-editar-formulario'
+    btnEditarFormulario.type = 'button';
+    btnEditarFormulario.textContent = "Editar (formulario)";
+    divMaestro.append(btnEditarFormulario);
+    let editarFormulario = new EditarHandleFormulario();
+    editarFormulario.gasto = gasto;
+
+    btnEditarFormulario.addEventListener("click", editarFormulario)
 }
 function mostrarGastosAgrupadosWeb(idElemento, agrup, periodo){
 
@@ -196,6 +206,34 @@ function CancelarHandle(){
     this.handleEvent = function(){
         this.formulario.remove();
         this.boton.disabled = false;
+    }
+}
+
+function EditarHandleFormulario(){
+    this.handleEvent = function(event){
+        let gasto = this.gasto;
+        let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
+        let formulario = plantillaFormulario.querySelector('form');
+        let botonEditar = event.currentTarget;
+
+        formulario.elements.descripcion.value = gasto.descripcion;
+        formulario.elements.valor.value = gasto.valor;
+        formulario.elements.fecha.value = new Date(gasto.fecha).toISOString().slice(0, 10);
+        formulario.elements.etiquetas.value = gasto.etiquetas.join(",");
+
+        formulario.addEventListener("submit", function(event){
+            event.preventDefault();
+            let form = event.currentTarget;
+            gasto.actualizarDescripcion(form.elements.descripcion.value);
+            gasto.actualizarValor(Number(form.elements.valor.value));
+            gasto.actualizarFecha(form.elements.fecha.value);
+            gasto.borrarEtiquetas(...gasto.etiquetas);
+            gasto.anyadirEtiquetas(...form.elements.etiquetas.value.split(",").filter(e => e !== ""));
+            repintar();
+        });
+
+        botonEditar.disabled = true;
+        botonEditar.parentNode.append(formulario);
     }
 }
 
